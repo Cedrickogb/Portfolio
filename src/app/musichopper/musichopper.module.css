@@ -1,0 +1,292 @@
+/* Styles propres à la landing MusicHopper.
+   Palette : nuit #0C0A12 · prune #17121F · signal #FF8A1F · lilas #B9A8FF
+             papier #F5F1EA · brume #A49FB3 · clair #ECE8F3 · encre #120F18 */
+
+.page {
+  --night: #0c0a12;
+  --plum: #17121f;
+  --signal: #ff8a1f;
+  --lilac: #b9a8ff;
+  --paper: #f5f1ea;
+  --mist: #a49fb3;
+  --light: #ece8f3;
+  --ink: #120f18;
+  --line: rgba(245, 241, 234, 0.1);
+  overflow-x: clip;
+}
+
+.display {
+  font-family: var(--mh-display), 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.mono { font-family: var(--mh-mono), ui-monospace, monospace; }
+
+.eyebrow {
+  font-family: var(--mh-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* ── Hero : un titre géant, puis le bandeau « paroles » qui défile ── */
+.heroTitle {
+  font-size: clamp(4.2rem, 15.5vw, 15rem);
+  white-space: nowrap;
+}
+.band {
+  background: var(--signal);
+  color: var(--ink);
+  overflow: hidden;
+  transform: rotate(-1.2deg);
+  margin-inline: -2vw;
+  box-shadow: 0 30px 80px -30px rgba(255, 138, 31, 0.55);
+}
+.bandItem {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  padding-right: clamp(0.8rem, 2vw, 1.6rem);
+  font-size: clamp(4.2rem, 15.5vw, 15rem);
+}
+.bandStamp {
+  font-family: var(--mh-mono), ui-monospace, monospace;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 1.6vw, 1.3rem);
+  letter-spacing: 0;
+  text-transform: none;
+  align-self: flex-start;
+  margin-top: 0.9em;
+  opacity: 0.7;
+}
+.bandDot {
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* Bandes défilantes (bandeau du hero et liste des formats) */
+.marquee { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
+.marquee > * { flex-shrink: 0; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.ticker {
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+  padding-block: 1.1rem;
+}
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 241, 234, 0.55);
+}
+.tickerItem:nth-child(3n + 1) { color: var(--paper); -webkit-text-stroke: 0; }
+.tickerStar { color: var(--signal); -webkit-text-stroke: 0; font-size: 0.5em; }
+
+/* ── Captures, présentées comme des fenêtres ── */
+.window {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 60px 140px -40px rgba(185, 168, 255, 0.35),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.shot { transition: opacity 0.5s ease; }
+
+.tab {
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  color: var(--mist);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.tab:hover { color: var(--paper); border-color: rgba(245, 241, 234, 0.3); }
+.tab[aria-selected='true'] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+
+/* ── Section claire : la grille des fonctions ── */
+.light { background: var(--light); color: var(--ink); }
+.grid {
+  display: grid;
+  border-top: 1px solid rgba(18, 15, 24, 0.12);
+  border-left: 1px solid rgba(18, 15, 24, 0.12);
+}
+.cell {
+  border-right: 1px solid rgba(18, 15, 24, 0.12);
+  border-bottom: 1px solid rgba(18, 15, 24, 0.12);
+  padding: 1.6rem 1.5rem 1.8rem;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  transition: background 0.25s;
+}
+.cell:hover { background: rgba(255, 255, 255, 0.55); }
+.cellHot { background: var(--ink); color: var(--paper); }
+.cellHot:hover { background: #1d1826; }
+.cellIcon {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(18, 15, 24, 0.15);
+}
+.cellHot .cellIcon { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+
+/* ── Carte de paroles animée ── */
+.lyricCard {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 138, 31, 0.28), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(185, 168, 255, 0.22), transparent 60%),
+    var(--plum);
+  padding: 1.6rem 1.6rem 1.2rem;
+}
+.lyricLine {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.55rem;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  opacity: 0.3;
+  filter: blur(1.2px);
+  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+  transform-origin: left center;
+}
+.lyricLine[data-active='true'] { opacity: 1; filter: none; transform: scale(1.03); }
+.lyricStamp { font-size: 0.72rem; font-weight: 500; color: var(--mist); }
+.lyricLine[data-active='true'] .lyricStamp { color: var(--signal); }
+
+/* ── Visualisation du fondu enchaîné ── */
+.fade {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 13rem;
+}
+.bar {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.bar span {
+  height: calc(100% / 18 - 2px);
+  border-radius: 1px;
+  background: var(--c);
+  opacity: 0.12;
+}
+.bar span.on { opacity: var(--o, 1); animation: level 1.3s ease-in-out infinite alternate; animation-delay: var(--d); }
+@keyframes level { from { filter: brightness(0.7); } to { filter: brightness(1.15); } }
+
+/* ── Tableau de caractéristiques ── */
+.specRow {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+/* ── Téléchargements ── */
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--plum);
+}
+.fileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.04);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.fileRow:hover { background: rgba(255, 138, 31, 0.16); }
+.fileRow:active { transform: translateY(1px); }
+
+/* ── Boutons ── */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 40px -12px rgba(255, 138, 31, 0.8);
+}
+.primary:hover { transform: translateY(-1px); box-shadow: 0 16px 50px -12px rgba(255, 138, 31, 1); }
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ghost:hover { border-color: var(--paper); background: rgba(245, 241, 234, 0.06); }
+
+/* ── Appel final ── */
+.final { background: var(--signal); color: var(--ink); }
+.playDisc {
+  width: clamp(8rem, 18vw, 13rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+  background: repeating-radial-gradient(circle, transparent 0 9px, rgba(18, 15, 24, 0.12) 9px 10px);
+}
+.playDisc:hover { transform: rotate(-12deg) scale(1.04); background-color: rgba(18, 15, 24, 0.06); }
+
+.wordmark {
+  font-size: clamp(4rem, 19vw, 19rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 241, 234, 0.16);
+  white-space: nowrap;
+  line-height: 0.8;
+  user-select: none;
+}
+
+.focusRing:focus-visible,
+.primary:focus-visible,
+.ghost:focus-visible,
+.tab:focus-visible,
+.fileRow:focus-visible,
+.playDisc:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .bar span.on { animation: none; }
+  .lyricLine, .shot, .playDisc { transition: none; }
+}
