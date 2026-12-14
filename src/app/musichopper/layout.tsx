@@ -18,7 +18,9 @@ export function generateMetadata(): Metadata {
   const title = copy.meta.title[lang];
   const description = copy.meta.description[lang];
   return {
-    title,
+    /* `absolute` : la landing a sa propre identité (et son propre domaine),
+       elle ne reprend pas le gabarit « … | Cédrick OGOUBIYI » du portfolio. */
+    title: { absolute: title },
     description,
     icons: { icon: '/musichopper/icon.png', apple: '/musichopper/icon.png' },
     openGraph: {

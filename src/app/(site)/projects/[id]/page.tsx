@@ -6,11 +6,28 @@ import Link from 'next/link';
 import { getLang } from '@/i18n/server';
 import { pick } from '@/i18n/lang';
 import { t } from '@/i18n/strings';
+import { pageMetadata } from '@/data/seo';
 
 interface ProjectDetailPageProps {
   params: {
     id: string;
   };
+}
+
+/* Une fiche projet est la page la plus « citable » du site : son titre porte
+   le nom du projet *et* celui de Cédrick, son image de partage est la capture
+   du projet plutôt que la carte générique. */
+export function generateMetadata({ params }: ProjectDetailPageProps) {
+  const project = QUESTS.find((quest) => quest.id === params.id);
+  if (!project) return {};
+  const lang = getLang();
+  return pageMetadata({
+    path: `/projects/${project.id}`,
+    lang,
+    title: project.title,
+    description: pick(project.description, lang),
+    image: { url: project.image.src, width: project.image.width, height: project.image.height, alt: project.title },
+  });
 }
 
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {

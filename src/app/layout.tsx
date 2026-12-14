@@ -5,6 +5,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 import { LangProvider } from '@/i18n/LangProvider';
 import { getLang } from '@/i18n/server';
+import { PROFILE } from '@/data/constants';
+import { NAME_VARIANTS, OG_IMAGE, SEO, SITE_URL, ogLocale } from '@/data/seo';
 
 /* Polices auto-hébergées via Fontsource : les fichiers viennent de node_modules,
    donc aucune requête tierce à l'exécution et aucun appel réseau au build.
@@ -21,10 +23,54 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource-variable/noto-sans/wght.css';
 
-export const metadata: Metadata = {
-  title: 'Cédrick OGOUBIYI | Uppercase+',
-  description: 'Gamer Edition Portfolio...',
-};
+/* Métadonnées par défaut de tout le site. Chaque page ne fournit que son
+   propre titre : le gabarit y ajoute le nom, pour que chaque onglet et chaque
+   résultat de recherche porte « Cédrick OGOUBIYI ». */
+export function generateMetadata(): Metadata {
+  const lang = getLang();
+  const title = SEO.title[lang];
+  const description = SEO.description[lang];
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s | ${PROFILE.name}` },
+    description,
+    applicationName: PROFILE.name,
+    authors: [{ name: PROFILE.name, url: SITE_URL }],
+    creator: PROFILE.name,
+    keywords: [
+      PROFILE.name,
+      ...NAME_VARIANTS,
+      'Frontend Engineer',
+      'Ingénieur frontend',
+      'Développeur React',
+      'Next.js',
+      'Vue.js',
+      'Cotonou',
+      'Bénin',
+      'Portfolio',
+    ],
+    /* Pas de `canonical` ni d'`openGraph.url` ici : hérités tels quels par
+       les pages qui n'en fournissent pas, ils déclareraient toutes les pages
+       doublons de l'accueil. Chaque page les pose via `pageMetadata`. */
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: 'profile',
+      firstName: 'Cédrick',
+      lastName: 'OGOUBIYI',
+      siteName: PROFILE.name,
+      title,
+      description,
+      locale: ogLocale(lang),
+      images: [OG_IMAGE],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
+    /* Jeton de Google Search Console, à renseigner sur Vercel le jour de la
+       validation du site. Absent, la balise n'est simplement pas émise. */
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   /* La langue est lue ici, une fois, et descend par contexte : le site comme le
