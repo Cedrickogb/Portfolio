@@ -14,9 +14,8 @@ export const RELEASE = {
     appImage: { name: 'MusicHopper-2.0.1-x86_64.AppImage', sizeMb: 132 },
     macArm: { name: 'MusicHopper-2.0.1-arm64.zip', sizeMb: 123 },
     macIntel: { name: 'MusicHopper-2.0.1-x64.zip', sizeMb: 127 },
-    /* À renseigner quand l'installateur Windows sera dans la release, par ex.
-       { name: 'MusicHopper-Setup-2.0.1.exe', sizeMb: 95 } */
-    windows: null as null | { name: string; sizeMb: number },
+    /* Mettre null si une release sort sans installateur Windows. */
+    windows: { name: 'MusicHopper-Setup-2.0.1.exe', sizeMb: 119 } as null | { name: string; sizeMb: number },
   },
 } as const;
 

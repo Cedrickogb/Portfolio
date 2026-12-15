@@ -655,8 +655,8 @@ export const QUESTS: QuestItem[] = [
     title: 'MusicHopper',
     techKeys: ['vue', 'ts', 'tailwind', 'html'],
     description: {
-      en: "MusicHopper is a desktop music player for the songs already on your computer. Pick a folder: it builds the library (songs, artists, albums, playlists), keeps watching it for new files and shows synced lyrics that follow the song, saved for offline listening. Version 2.0 adds a redesigned interface, crossfade, a play queue, resume on launch and media keys. Available on Linux and macOS; the Windows installer for 2.0 is coming soon.",
-      fr: "MusicHopper est un lecteur de musique de bureau pour les morceaux déjà présents sur ton ordinateur. Tu choisis un dossier : il construit la bibliothèque (morceaux, artistes, albums, playlists), surveille l’arrivée de nouveaux fichiers et affiche des paroles synchronisées qui suivent la chanson, gardées pour l’écoute hors ligne. La version 2.0 apporte une interface repensée, le fondu enchaîné, une file d’attente, la reprise au lancement et les touches multimédia. Disponible sur Linux et macOS ; l’installateur Windows de la 2.0 arrive bientôt.",
+      en: "MusicHopper is a desktop music player for the songs already on your computer. Pick a folder: it builds the library (songs, artists, albums, playlists), keeps watching it for new files and shows synced lyrics that follow the song, saved for offline listening. Version 2.0 adds a redesigned interface, crossfade, a play queue, resume on launch and media keys. Available on Linux, macOS and Windows.",
+      fr: "MusicHopper est un lecteur de musique de bureau pour les morceaux déjà présents sur ton ordinateur. Tu choisis un dossier : il construit la bibliothèque (morceaux, artistes, albums, playlists), surveille l’arrivée de nouveaux fichiers et affiche des paroles synchronisées qui suivent la chanson, gardées pour l’écoute hors ligne. La version 2.0 apporte une interface repensée, le fondu enchaîné, une file d’attente, la reprise au lancement et les touches multimédia. Disponible sur Linux, macOS et Windows.",
     },
     image: pic6,
     level: 60,
