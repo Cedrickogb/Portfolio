@@ -78,12 +78,12 @@ export default function MusicHopperPage() {
   return (
     <div className={styles.page} id="top">
       {/* ── Bandeau de version ── */}
-      <a href={RELEASE_URL} className={`${styles.focusRing} block bg-[#B9A8FF] text-[#120F18]`}>
+      {/* <a href={RELEASE_URL} className={`${styles.focusRing} block bg-[#B9A8FF] text-[#120F18]`}>
         <p className={`${styles.mono} mx-auto flex max-w-7xl items-center justify-center gap-3 px-5 py-2 text-center text-[0.72rem]`}>
           <span className="truncate">{t.ribbon.text[lang]}</span>
           <span className="hidden shrink-0 font-semibold underline underline-offset-2 sm:inline">{t.ribbon.link[lang]} →</span>
         </p>
-      </a>
+      </a> */}
 
       {/* ── Navigation ── */}
       <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
@@ -97,9 +97,9 @@ export default function MusicHopperPage() {
               {t.nav[id][lang]}
             </a>
           ))}
-          <a href={REPO_URL} className={`${styles.focusRing} rounded-full p-2 text-[#F5F1EA]/70 hover:text-[#F5F1EA]`} aria-label="GitHub">
+          {/* <a href={REPO_URL} className={`${styles.focusRing} rounded-full p-2 text-[#F5F1EA]/70 hover:text-[#F5F1EA]`} aria-label="GitHub">
             <GitHubIcon />
-          </a>
+          </a> */}
           <LangSwitch />
         </nav>
       </header>
@@ -119,10 +119,10 @@ export default function MusicHopperPage() {
             <p className="max-w-xl text-lg leading-relaxed text-[#F5F1EA]/80">{t.hero.lead[lang]}</p>
             <div className="flex flex-wrap items-start gap-3">
               <DownloadButton />
-              <a href={REPO_URL} className={styles.ghost}>
+              {/* <a href={REPO_URL} className={styles.ghost}>
                 <GitHubIcon />
                 {t.hero.github[lang]}
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -289,7 +289,7 @@ export default function MusicHopperPage() {
               {t.footer.by[lang]}{' '}
               <a href={PORTFOLIO_URL} className={`${styles.focusRing} text-[#F5F1EA] underline-offset-4 hover:underline`}>Cedrickogb</a>
               {' · '}
-              <a href={REPO_URL} className={`${styles.focusRing} underline-offset-4 hover:text-[#F5F1EA] hover:underline`}>GitHub</a>
+              {/* <a href={REPO_URL} className={`${styles.focusRing} underline-offset-4 hover:text-[#F5F1EA] hover:underline`}>GitHub</a> */}
             </p>
           </div>
           <a href="#top" className={`${styles.focusRing} ${styles.mono} text-xs hover:text-[#F5F1EA]`}>{t.footer.top[lang]} ↑</a>
