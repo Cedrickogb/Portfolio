@@ -151,7 +151,7 @@ export const copy = {
     title: t('Ton dossier, tes règles', 'Your folder, your rules'),
     rows: [
       { label: t('Version', 'Version'), value: t('2.0.1', '2.0.1') },
-      { label: t('Systèmes', 'Systems'), value: t('Linux · macOS · Windows bientôt', 'Linux · macOS · Windows soon') },
+      { label: t('Systèmes', 'Systems'), value: t('Linux · macOS · Windows bientôt', 'Linux · macOS · Windows') },
       { label: t('Formats', 'Formats'), value: t('MP3 · FLAC · WAV · OGG · M4A · AAC', 'MP3 · FLAC · WAV · OGG · M4A · AAC') },
       { label: t('Paroles', 'Lyrics'), value: t('Lrclib, gardées hors ligne', 'Lrclib, kept offline') },
       { label: t('Compte', 'Account'), value: t('Aucun', 'None') },
