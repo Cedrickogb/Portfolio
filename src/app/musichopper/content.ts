@@ -7,15 +7,15 @@ import type { Translated } from '@/i18n/lang';
 export const REPO_URL = 'https://github.com/Cedrickogb/MusicHopper';
 
 export const RELEASE = {
-  version: '2.0.1',
-  tag: 'v2.0.1',
+  version: '2.0.2',
+  tag: 'v2.0.2',
   files: {
-    deb: { name: 'MusicHopper-2.0.1-amd64.deb', sizeMb: 93 },
-    appImage: { name: 'MusicHopper-2.0.1-x86_64.AppImage', sizeMb: 132 },
-    macArm: { name: 'MusicHopper-2.0.1-arm64.zip', sizeMb: 123 },
-    macIntel: { name: 'MusicHopper-2.0.1-x64.zip', sizeMb: 127 },
+    deb: { name: 'MusicHopper-2.0.2-amd64.deb', sizeMb: 93 },
+    appImage: { name: 'MusicHopper-2.0.2-x86_64.AppImage', sizeMb: 132 },
+    macArm: { name: 'MusicHopper-2.0.2-arm64.zip', sizeMb: 123 },
+    macIntel: { name: 'MusicHopper-2.0.2-x64.zip', sizeMb: 127 },
     /* Mettre null si une release sort sans installateur Windows. */
-    windows: { name: 'MusicHopper-Setup-2.0.1.exe', sizeMb: 119 } as null | { name: string; sizeMb: number },
+    windows: { name: 'MusicHopper-Setup-2.0.2.exe', sizeMb: 119 } as null | { name: string; sizeMb: number },
   },
 } as const;
 
@@ -52,12 +52,12 @@ export const copy = {
   meta: {
     title: t('MusicHopper — le lecteur de ta musique locale', 'MusicHopper — a player for the music on your computer'),
     description: t(
-      'Lecteur de musique gratuit pour Linux, macOS et bientôt Windows. Il lit les morceaux de ton dossier et affiche leurs paroles synchronisées.',
-      'A free music player for Linux, macOS and soon Windows. It plays the songs in your folder and shows their synced lyrics.',
+      'Lecteur de musique gratuit pour Linux, macOS et Windows. Il lit les morceaux de ton dossier et affiche leurs paroles synchronisées.',
+      'A free music player for Linux, macOS and Windows. It plays the songs in your folder and shows their synced lyrics.',
     ),
   },
   ribbon: {
-    text: t('Version 2.0.1 : fondu enchaîné, file d’attente, paroles hors ligne', 'Version 2.0.1: crossfade, play queue, offline lyrics'),
+    text: t('Version 2.0.2 : favoris depuis le lecteur, fondu enchaîné, paroles hors ligne', 'Version 2.0.2: favourites from the player, crossfade, offline lyrics'),
     link: t('Notes de version', 'Release notes'),
   },
   nav: {
@@ -150,8 +150,8 @@ export const copy = {
     eyebrow: t('Sous le capot', 'Under the hood'),
     title: t('Ton dossier, tes règles', 'Your folder, your rules'),
     rows: [
-      { label: t('Version', 'Version'), value: t('2.0.1', '2.0.1') },
-      { label: t('Systèmes', 'Systems'), value: t('Linux · macOS · Windows bientôt', 'Linux · macOS · Windows') },
+      { label: t('Version', 'Version'), value: t('2.0.2', '2.0.2') },
+      { label: t('Systèmes', 'Systems'), value: t('Linux · macOS · Windows', 'Linux · macOS · Windows') },
       { label: t('Formats', 'Formats'), value: t('MP3 · FLAC · WAV · OGG · M4A · AAC', 'MP3 · FLAC · WAV · OGG · M4A · AAC') },
       { label: t('Paroles', 'Lyrics'), value: t('Lrclib, gardées hors ligne', 'Lrclib, kept offline') },
       { label: t('Compte', 'Account'), value: t('Aucun', 'None') },
